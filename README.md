@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SahiNahi
 
-## Getting Started
+Sahi or Nahi? Critic and audience scores for Indian films and OTT series. Sahi means fresh, Nahi means rotten, and a title's score is the share of Sahi verdicts.
 
-First, run the development server:
+**Live:** https://sahinahi-app.vercel.app
+
+## What's in it
+
+- **26 real titles** across Hindi, Tamil, Telugu, Malayalam, Kannada, Bengali and Marathi, including four OTT series (Scam 1992, Paatal Lok, Kota Factory, Heeramandi).
+- **Home:** #1 trending, a ranked Trending row, Latest releases, Certified Sahi, Series, Browse by language, and Critics said Nahi.
+- **Title pages:** poster, release date, language, director, cast, genres, platform for series, critic and audience Sahi %, critic reviews you can filter by Sahi or Nahi, and audience reviews.
+- **Accounts:** sign up, rate any title Sahi or Nahi with an optional review of up to 280 characters, then change or remove it later. The audience score updates right away. Your ratings are listed at `/me`.
+- **Search and filters:** search by title, cast or director. Filter by type, language and genre, show only Certified Sahi titles, and sort by trending, newest, critics score or audience score.
+- **Certified Sahi:** 80%+ from at least 10 critics *and* 70%+ from the audience. A badge can come or go as audience ratings change. With the seed data, 13 of 26 titles qualify. Aparajito (89%) and Baipan Bhari Deva (78%) miss out on the review minimum or the score.
+- **Trending** combines editorial buzz with audience ratings from the last 7 days.
+- Responsive from 360px phones up to wide desktops.
+
+## Data
+
+Titles, cast, directors and release dates were checked against Wikipedia, and posters come from Wikipedia. Critic reviews come from a fictional critics panel and are sample data. Audience ratings are seeded from 40 sample accounts. Every real sign-up rating counts toward the same scores.
+
+## Run locally
 
 ```bash
+npm install
+# DATABASE_URL must point to a Postgres database
+node --env-file=.env.local scripts/setup.mjs   # creates tables and seeds ratings (add --reset to start over)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Code layout: `lib/titles.ts` has the catalogue and critic reviews, `lib/scores.ts` the scoring and Certified Sahi rule, `app/actions.ts` sign-up, sign-in and rating, and `scripts/setup.mjs` the schema and seed.
